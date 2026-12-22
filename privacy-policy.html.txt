@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087a48">
+  <title>سياسة الخصوصية | صيدلية خالد عمر</title>
+  <style>
+    :root {
+      --green: #087a48;
+      --green-dark: #075d39;
+      --green-soft: #eef8f2;
+      --text: #1f2933;
+      --muted: #68768a;
+      --border: #dce7e1;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Kufi Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 100% 0, rgba(8, 122, 72, 0.10), transparent 28rem),
+        #f5f8f6;
+      line-height: 1.9;
+    }
+
+    .container {
+      width: min(760px, calc(100% - 32px));
+      margin: 32px auto;
+    }
+
+    .policy {
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid rgba(8, 122, 72, 0.10);
+      border-radius: 20px;
+      box-shadow: 0 16px 50px rgba(27, 84, 57, 0.10);
+    }
+
+    .header {
+      padding: 36px 40px 28px;
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: var(--white);
+      text-align: center;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.14);
+      font-size: 34px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 5vw, 34px);
+      line-height: 1.4;
+    }
+
+    .updated {
+      margin: 8px 0 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 14px;
+    }
+
+    .content {
+      padding: 22px 40px 40px;
+    }
+
+    .intro {
+      margin: 0 0 20px;
+      padding: 14px 18px;
+      border-right: 4px solid var(--green);
+      border-radius: 8px;
+      background: var(--green-soft);
+      color: var(--green-dark);
+    }
+
+    section {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: 0;
+    }
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 8px;
+      color: var(--green-dark);
+      font-size: 19px;
+      line-height: 1.5;
+    }
+
+    .number {
+      display: inline-grid;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 30px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: var(--white);
+      font-size: 13px;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    section p {
+      color: #465466;
+    }
+
+    .contact {
+      margin-top: 8px;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--green-soft);
+      text-align: center;
+    }
+
+    .contact strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--green-dark);
+    }
+
+    .phone {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--green);
+      color: var(--white);
+      font-weight: 700;
+      text-decoration: none;
+      direction: ltr;
+    }
+
+    .phone:hover,
+    .phone:focus-visible {
+      background: var(--green-dark);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: 100%;
+        margin: 0;
+      }
+
+      .policy {
+        min-height: 100vh;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .header {
+        padding: 28px 20px 24px;
+      }
+
+      .content {
+        padding: 18px 20px 32px;
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .policy {
+        animation: appear 0.45s ease-out;
+      }
+
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <article class="policy">
+      <header class="header">
+        <div class="brand-mark" aria-hidden="true">✚</div>
+        <h1>سياسة الخصوصية</h1>
+        <p class="updated">صيدلية خالد عمر • آخر تحديث: 22 ديسمبر 2026</p>
+      </header>
+
+      <div class="content">
+        <p class="intro">نحترم خصوصيتك ونستخدم بياناتك فقط لتنفيذ طلباتك والتواصل معك بشأنها.</p>
+
+        <section>
+          <h2><span class="number">1</span> البيانات التي نجمعها</h2>
+          <p>نجمع فقط: الاسم، ورقم الهاتف، وعنوان التوصيل، وتفاصيل الطلب.</p>
+        </section>
+
+        <section>
+          <h2><span class="number">2</span> كيف نستخدمها؟</h2>
+          <p>نستخدم بياناتك لتجهيز طلبك وتوصيله والتواصل معك عبر واتساب بشأن الطلب فقط. لا نبيع بياناتك ولا نشاركها مع أي طرف ثالث.</p>
+        </section>
+
+        <section>
+          <h2><span class="number">3</span> التخزين</h2>
+          <p>تُحفظ بياناتك في هاتفك فقط، ولا نحفظ أي معلومات طبية حساسة.</p>
+        </section>
+
+        <section>
+          <h2><span class="number">4</span> واتساب</h2>
+          <p>عند الطلب عبر واتساب، تُرسل رسالتك مباشرة إلى رقم الصيدلية 0905518175، وتخضع معالجتها لسياسة خصوصية واتساب.</p>
+        </section>
+
+        <section>
+          <h2><span class="number">5</span> حقوقك</h2>
+          <p>يمكنك طلب حذف بياناتك أو تعديلها في أي وقت عبر واتساب على الرقم 0905518175.</p>
+        </section>
+
+        <div class="contact">
+          <strong>التواصل</strong>
+          صيدلية خالد عمر - سوق 6، مربع 2 - أم درمان
+          <br>
+          <a class="phone" href="https://wa.me/249905518175" target="_blank" rel="noopener noreferrer">0905518175</a>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
