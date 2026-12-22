@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' version '8.5.2' }
+android {
+    namespace 'sd.hajyousif.pharmacy'
+    compileSdk 34
+    defaultConfig { applicationId 'sd.hajyousif.pharmacy'; minSdk 23; targetSdk 34; versionCode 1; versionName '1.0' }
+    signingConfigs { debug { storeFile file('app.p12'); storePassword 'android'; keyAlias 'app'; keyPassword 'android'; storeType 'pkcs12' } }
+}

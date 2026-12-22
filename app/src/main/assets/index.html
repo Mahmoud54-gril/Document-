@@ -1,0 +1,48 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;font-family:sans-serif;background:#f3f7f6;color:#12302b}
+header{background:#0b6b58;color:#fff;padding:16px;font-size:20px}
+nav{display:flex}nav button{flex:1;margin:0;border-radius:0;background:#d5e8e3;color:#12302b}nav button.on{background:#fff;font-weight:bold}
+section{padding:16px}label{display:block;margin-top:12px}
+input,textarea{box-sizing:border-box;width:100%;padding:12px;font-size:16px;border:1px solid #9bbab3;border-radius:8px}
+button{margin-top:12px;padding:12px 16px;font-size:16px;border:0;border-radius:8px;background:#0b6b58;color:#fff}
+li{list-style:none;background:#fff;padding:12px;margin-top:8px;border-radius:8px}ul{padding:0}
+</style>
+<header>صيدلية سوق ٦ - الحاج يوسف</header>
+<nav><button id="t1" class="on" onclick="tab(1)">طلب دواء</button><button id="t2" onclick="tab(2)">التذكير</button></nav>
+<section id="s1">
+<label>اسمك<input id="on"></label>
+<label>الأدوية المطلوبة<textarea id="om" rows="4"></textarea></label>
+<label>العنوان (لو داير توصيل)<input id="oa"></label>
+<button onclick="order()">أرسل الطلب بالواتساب</button>
+<button onclick="location.href='tel:0905518175'">اتصل بالصيدلية</button>
+</section>
+<section id="s2" hidden>
+<label>اسم المريض<input id="n"></label>
+<label>رقم تلفونه<input id="p" type="tel"></label>
+<label>الدواء<input id="m"></label>
+<label>الدواء بكفيه كم يوم؟<input id="d" type="number" min="1"></label>
+<button onclick="add()">احفظ التذكير</button>
+<ul id="list"></ul>
+</section>
+<script>
+const $=i=>document.getElementById(i), v=i=>$(i).value.trim();
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let L=JSON.parse(localStorage.r||'[]');
+function tab(n){for(const i of[1,2]){$('s'+i).hidden=i!=n;$('t'+i).className=i==n?'on':''}}
+function wa(num,text){location.href='https://wa.me/'+num+'?text='+encodeURIComponent(text)}
+function order(){if(!v('om'))return alert('اكتب الأدوية المطلوبة');
+wa('249905518175','طلب جديد\nالاسم: '+v('on')+'\nالأدوية: '+v('om')+'\nالعنوان: '+v('oa'))}
+function intl(p){p=p.replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');return p.startsWith('0')?'249'+p.slice(1):p}
+function add(){const d=+v('d');if(!v('n')||!v('m')||d<1)return alert('اكتب الاسم والدواء وعدد الأيام');
+const t=new Date();t.setDate(t.getDate()+Math.max(d-2,0));t.setHours(10,0,0,0);
+if(t<Date.now())t.setTime(Date.now()+60000);
+const x={id:'r'+Date.now(),n:v('n'),p:v('p'),m:v('m'),t:t.getTime()};
+L.push(x);save();Android.schedule(x.id,String(x.t),x.n+' - '+x.m);
+for(const i of['n','p','m','d'])$(i).value='';show()}
+function save(){localStorage.r=JSON.stringify(L)}
+function send(i){const x=L[i];wa(intl(x.p),'السلام عليكم '+x.n+'، دواك ('+x.m+') قرب يخلص. تحب نجهزه ليك؟ صيدلية سوق ٦')}
+function del(i){if(!confirm('تمسح التذكير؟'))return;Android.cancel(L[i].id);L.splice(i,1);save();show()}
+function show(){$('list').innerHTML=L.map((x,i)=>'<li>'+esc(x.n)+' - '+esc(x.m)+'<br>موعد التذكير: '+new Date(x.t).toLocaleDateString('ar-EG')+'<br><button onclick="send('+i+')">واتساب</button> <button onclick="del('+i+')">امسح</button></li>').join('')}
+show()
+</script></html>
